@@ -134,7 +134,7 @@
 
     onValue(ref(db, "checklist"), snap => {
       state = snap.val() || {}
-      statusEl.textContent = "Live – Änderungen sehen alle sofort."
+      statusEl.textContent = "Live"
       statusEl.classList.remove("warn")
       render()
     }, err => {
