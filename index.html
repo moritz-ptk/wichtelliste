@@ -77,15 +77,14 @@
 </head>
 <body>
 <main>
-  <h1>Liste</h1>
+  <h1>Wer bekommt ein Geschenk?</h1>
   <p class="count" id="count">&nbsp;</p>
   <ul id="list"></ul>
   <p class="status" id="status">Verbinde …</p>
 </main>
 
 <script type="module">
-  // ▼▼▼ Hier die URL deiner Firebase Realtime Database eintragen ▼▼▼
-  const DATABASE_URL = "https://DEIN-PROJEKT-default-rtdb.europe-west1.firebasedatabase.app"
+  const DATABASE_URL = "https://wichtelliste-default-rtdb.europe-west1.firebasedatabase.app/"
 
   const NAMES = ["Jasmin", "Annika", "Eva", "Laura", "Moritz", "Philip", "Vincent", "Quirin", "Nikita", "Sebi"]
 
@@ -117,8 +116,7 @@
     countEl.textContent = `${done} von ${NAMES.length} abgehakt`
   }
 
-  if (DATABASE_URL.includes("DEIN-PROJEKT")) {
-    // Fallback ohne Firebase: speichert nur lokal im Browser
+  if (DATABASE_URL.includes("TEST_TEST")) {
     try { state = JSON.parse(localStorage.getItem("checklist") || "{}") } catch { state = {} }
     save = (key, val) => {
       state[key] = val
